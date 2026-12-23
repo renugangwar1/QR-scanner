@@ -12,13 +12,13 @@ function domReady(fn) {
 domReady(function () {
  
     // If found you qr code
-    function onScanSuccess(decodeText, decodeResult) {
-        alert("You Qr is : " + decodeText, decodeResult);
+    function onScanSuccess(decodeText) {
+        document.getElementById("qr-result").textContent = "Your QR code says: " + decodeText;
     }
  
     let htmlscanner = new Html5QrcodeScanner(
         "my-qr-reader",
-        { fps: 10, qrbos: 250 }
+        { fps: 10, qrbox: 250 }
         );
         htmlscanner.render(onScanSuccess);
     });
